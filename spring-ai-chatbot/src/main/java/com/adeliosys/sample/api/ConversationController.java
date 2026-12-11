@@ -1,7 +1,10 @@
 package com.adeliosys.sample.api;
 
-import org.springframework.ai.chat.memory.ChatMemoryRepository;
+import com.adeliosys.sample.config.AiConfig;
 import org.springframework.ai.chat.messages.Message;
+import org.springframework.ai.chat.messages.MessageType;
+import org.springframework.ai.session.Session;
+import org.springframework.ai.session.SessionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,14 +18,15 @@ import java.util.List;
 public class ConversationController {
 
     @Autowired
-    private ChatMemoryRepository chatMemoryRepository;
+    private SessionService sessionService;
 
     /**
      * Return the IDs of the stored conversations.
      */
     @GetMapping()
     public List<String> listConversationIds() {
-        return chatMemoryRepository.findConversationIds();
+        return sessionService.findByMetadata(AiConfig.SESSION_KIND, AiConfig.CHAT_SESSION).stream()
+                .map(Session::id).toList();
     }
 
     /**
@@ -30,7 +34,9 @@ public class ConversationController {
      */
     @GetMapping("/{id}")
     public List<Message> viewConversation(@PathVariable String id) {
-        return chatMemoryRepository.findByConversationId(id);
+        return sessionService.getMessages(id).stream()
+                .filter(m -> m.getMessageType() == MessageType.USER || m.getMessageType() == MessageType.ASSISTANT)
+                .toList();
     }
 
     /**
@@ -38,6 +44,6 @@ public class ConversationController {
      */
     @DeleteMapping("/{id}")
     public void deleteConversation(@PathVariable String id) {
-        chatMemoryRepository.deleteByConversationId(id);
+        sessionService.delete(id);
     }
 }

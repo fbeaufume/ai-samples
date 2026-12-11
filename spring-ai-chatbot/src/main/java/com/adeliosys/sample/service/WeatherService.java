@@ -1,7 +1,5 @@
 package com.adeliosys.sample.service;
 
-import com.adeliosys.sample.model.WeatherCondition;
-import com.adeliosys.sample.model.WeatherReport;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.tool.annotation.Tool;

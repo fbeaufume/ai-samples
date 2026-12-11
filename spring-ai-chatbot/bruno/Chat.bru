@@ -4,15 +4,17 @@ meta {
   seq: 1
 }
 
-get {
-  url: http://localhost:8080/chat?conversation=12345&request=Tell me a programming joke
-  body: none
+post {
+  url: http://localhost:8080/chat
+  body: json
   auth: inherit
 }
 
-params:query {
-  conversation: 12345
-  request: Tell me a programming joke
+body:json {
+  {
+    "conversationId": "default",
+    "message": "Tell me a programming joke"
+  }
 }
 
 settings {

@@ -1,4 +1,4 @@
-package com.adeliosys.sample.model;
+package com.adeliosys.sample.service;
 
 import java.util.concurrent.ThreadLocalRandom;
 
